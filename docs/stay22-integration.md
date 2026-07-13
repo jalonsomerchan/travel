@@ -4,7 +4,7 @@ The portal calls Stay22 through a small Cloudflare Function at `functions/api/st
 
 ## Deploy with Cloudflare Workers Builds
 
-Cloudflare's current Workers Builds flow deploys the static Astro build and the API under one Worker. `wrangler.jsonc` explicitly sets the asset directory to `dist` and `workers/app.js` sends `/api/stay22` to the proxy. This prevents Wrangler automatic configuration from trying to install an Astro SSR adapter.
+Cloudflare's current Workers Builds flow deploys the static Astro build and the API under one Worker. `wrangler.jsonc` explicitly sets the asset directory to `dist`, routes `/api/*` to the Worker before the static 404 handler, and `workers/app.js` sends `/api/stay22` to the proxy. This prevents Wrangler automatic configuration from trying to install an Astro SSR adapter.
 
 Configure the Git-connected Worker with:
 

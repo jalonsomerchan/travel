@@ -181,6 +181,7 @@ describe('project smoke checks', () => {
     assert.match(portal, /useTranslations/);
     assert.match(proxy, /STAY22_API_KEY/);
     assert.match(wrangler, /"\.\/dist"/);
+    assert.match(wrangler, /run_worker_first/);
     assert.doesNotMatch(envExample, /STAY22_API_KEY=/);
   });
 
