@@ -1,16 +1,8 @@
 {
-  "site.description": "Base template for creating projects with Astro.",
-  "nav.home": "Home",
-  "nav.main": "Main navigation",
-  "footer.createdWith": "Created with Astro.",
-  "home.eyebrow": "Astro starter",
-  "home.title": "Base template for Astro projects",
-  "home.description": "A simple base with Tailwind, MDX, sitemap, technical SEO, GitHub Pages and smoke tests so you can start projects without repeating setup.",
-  "home.docs": "Astro documentation",
-  "home.repository": "Repository",
-  "notFound.title": "Page not found",
-  "notFound.description": "The page you are looking for does not exist.",
-  "notFound.eyebrow": "Error 404",
-  "notFound.message": "The page you are looking for does not exist, has moved or has not been created yet.",
-  "notFound.backHome": "Back home"
+  "site.description": "Find hotels and apartments for your next trip.",
+  "nav.home": "Stays", "nav.main": "Main navigation", "footer.createdWith": "Results by Stay22.", "footer.disclosure": "We may earn a commission when you book through a link.",
+  "search.eyebrow": "Your stay starts here", "search.title": "Find the perfect place to stay", "search.description": "Compare hotels, apartments and homes with live availability and pricing.", "search.formLabel": "Search accommodation", "search.destination": "Destination", "search.destinationPlaceholder": "City, area or point of interest", "search.checkin": "Check-in", "search.checkout": "Check-out", "search.guests": "Guests", "search.guestsOne": "1 adult · 1 room", "search.guestsTwo": "2 adults · 1 room", "search.guestsThree": "3 adults · 1 room", "search.guestsFour": "4 adults · 1 room", "search.submit": "Search",
+  "filters.title": "Filter by", "filters.clear": "Clear", "filters.stayType": "Property type", "filters.hotels": "Hotels", "filters.apartments": "Apartments and homes", "filters.hostels": "Hostels", "filters.villas": "Villas", "filters.price": "Price per night", "filters.minPrice": "Minimum price", "filters.maxPrice": "Maximum price", "filters.reviewScore": "Guest review score", "filters.anyScore": "Any score", "filters.wonderful": "Wonderful: 9+", "filters.veryGood": "Very good: 8+", "filters.good": "Good: 7+", "filters.stars": "Star rating", "filters.providers": "Providers", "filters.features": "Booking options", "filters.freeCancellation": "Free cancellation", "filters.instantBook": "Instant booking",
+  "results.initial": "Set up your search", "results.subheading": "Choose a destination and dates to see live options.", "results.sort": "Sort by", "results.recommended": "Recommended", "results.lowestPrice": "Lowest price", "results.topRated": "Top rated", "results.loadMore": "Show more stays",
+  "notFound.title": "Page not found", "notFound.description": "The page you are looking for does not exist.", "notFound.eyebrow": "Error 404", "notFound.message": "The page you are looking for does not exist, has moved or has not been created yet.", "notFound.backHome": "Back home"
 }

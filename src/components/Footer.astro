@@ -11,8 +11,8 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<footer class="border-t border-[var(--color-border)]">
+<footer class="site-footer">
   <Container class="py-6 text-sm text-[var(--color-muted)]">
-    <p>© {new Date().getFullYear()} {siteConfig.name}. {t('footer.createdWith')}</p>
+    <p>© {new Date().getFullYear()} {siteConfig.name}. {t('footer.createdWith')} · {t('footer.disclosure')}</p>
   </Container>
 </footer>

@@ -1,0 +1,103 @@
+---
+import Container from './Container.astro';
+import type { Locale } from '../config/site';
+import { useTranslations } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const proxyUrl = import.meta.env.PUBLIC_STAY22_PROXY_URL || '/api/stay22';
+const tomorrow = new Date();
+tomorrow.setDate(tomorrow.getDate() + 30);
+const checkout = new Date(tomorrow);
+checkout.setDate(checkout.getDate() + 3);
+const date = (value: Date) => value.toISOString().slice(0, 10);
+---
+
+<section class="search-hero">
+  <Container class="py-10 sm:py-14">
+    <p class="eyebrow">{t('search.eyebrow')}</p>
+    <h1>{t('search.title')}</h1>
+    <p class="hero-copy">{t('search.description')}</p>
+    <form class="search-form" data-stay-search aria-label={t('search.formLabel')}>
+      <input type="hidden" name="lang" value={locale} />
+      <label class="search-field destination-field">
+        <span>{t('search.destination')}</span>
+        <input name="address" required autocomplete="off" placeholder={t('search.destinationPlaceholder')} value="Madrid, España" />
+      </label>
+      <label class="search-field">
+        <span>{t('search.checkin')}</span>
+        <input name="checkin" type="date" value={date(tomorrow)} />
+      </label>
+      <label class="search-field">
+        <span>{t('search.checkout')}</span>
+        <input name="checkout" type="date" value={date(checkout)} />
+      </label>
+      <label class="search-field guests-field">
+        <span>{t('search.guests')}</span>
+        <select name="guests" aria-label={t('search.guests')}>
+          <option value="2">{t('search.guestsTwo')}</option>
+          <option value="1">{t('search.guestsOne')}</option>
+          <option value="3">{t('search.guestsThree')}</option>
+          <option value="4">{t('search.guestsFour')}</option>
+        </select>
+      </label>
+      <button class="search-button" type="submit">{t('search.submit')}</button>
+    </form>
+  </Container>
+</section>
+
+<Container class="portal-shell py-7 sm:py-10" data-stay-portal data-proxy-url={proxyUrl}>
+  <aside class="filters" aria-label={t('filters.title')}>
+    <div class="filter-heading"><h2>{t('filters.title')}</h2><button type="button" class="clear-filters" data-clear-filters>{t('filters.clear')}</button></div>
+    <fieldset><legend>{t('filters.stayType')}</legend>
+      <label><input type="checkbox" name="type" value="hotel" checked /> {t('filters.hotels')}</label>
+      <label><input type="checkbox" name="type" value="rental" checked /> {t('filters.apartments')}</label>
+      <label><input type="checkbox" name="type" value="hostel" /> {t('filters.hostels')}</label>
+      <label><input type="checkbox" name="type" value="villa" /> {t('filters.villas')}</label>
+    </fieldset>
+    <fieldset><legend>{t('filters.price')}</legend>
+      <div class="range-values"><span data-min-price>€0</span><span data-max-price>€500+</span></div>
+      <input type="range" name="min" min="0" max="500" step="10" value="0" data-price-min aria-label={t('filters.minPrice')} />
+      <input type="range" name="max" min="0" max="500" step="10" value="500" data-price-max aria-label={t('filters.maxPrice')} />
+    </fieldset>
+    <fieldset><legend>{t('filters.reviewScore')}</legend>
+      <label><input type="radio" name="rating" value="0" checked /> {t('filters.anyScore')}</label>
+      <label><input type="radio" name="rating" value="9" /> {t('filters.wonderful')}</label>
+      <label><input type="radio" name="rating" value="8" /> {t('filters.veryGood')}</label>
+      <label><input type="radio" name="rating" value="7" /> {t('filters.good')}</label>
+    </fieldset>
+    <fieldset><legend>{t('filters.stars')}</legend>
+      <label><input type="checkbox" name="stars" value="5" /> ★★★★★</label>
+      <label><input type="checkbox" name="stars" value="4" /> ★★★★</label>
+      <label><input type="checkbox" name="stars" value="3" /> ★★★</label>
+    </fieldset>
+    <fieldset><legend>{t('filters.providers')}</legend>
+      <label><input type="checkbox" name="provider" value="booking" checked /> Booking.com</label>
+      <label><input type="checkbox" name="provider" value="vrbo" checked /> Vrbo</label>
+      <label><input type="checkbox" name="provider" value="expedia" checked /> Expedia</label>
+      <label><input type="checkbox" name="provider" value="hotelscom" checked /> Hotels.com</label>
+    </fieldset>
+    <fieldset><legend>{t('filters.features')}</legend>
+      <label><input type="checkbox" name="freeCancellation" /> {t('filters.freeCancellation')}</label>
+      <label><input type="checkbox" name="instantBook" /> {t('filters.instantBook')}</label>
+    </fieldset>
+  </aside>
+
+  <section class="results-area" aria-live="polite">
+    <div class="result-toolbar">
+      <div><p class="result-count" data-result-count>{t('results.initial')}</p><p class="result-subtitle" data-result-subtitle>{t('results.subheading')}</p></div>
+      <label class="sort-control"><span>{t('results.sort')}</span><select data-sort><option value="recommended">{t('results.recommended')}</option><option value="price">{t('results.lowestPrice')}</option><option value="rating">{t('results.topRated')}</option></select></label>
+    </div>
+    <div class="search-status" data-search-status role="status"></div>
+    <div class="result-list" data-results></div>
+    <button class="more-results" type="button" data-load-more hidden>{t('results.loadMore')}</button>
+  </section>
+</Container>
+
+<script>
+  import '../scripts/stay-search';
+</script>

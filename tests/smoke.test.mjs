@@ -50,11 +50,15 @@ describe('project smoke checks', () => {
       'src/pages/manifest.webmanifest.ts',
       'src/pages/robots.txt.ts',
       'src/layouts/BaseLayout.astro',
+      'src/components/StaySearchPortal.astro',
+      'src/scripts/stay-search.ts',
       'src/config/site.ts',
       'src/i18n/ui.ts',
       'src/i18n/translations',
       'src/utils/paths.ts',
       'src/styles/global.css',
+      'functions/api/stay22.js',
+      'docs/stay22-integration.md',
     ].forEach((path) => {
       assert.equal(existsSync(join(root, path)), true, `${path} should exist`);
     });
@@ -134,7 +138,7 @@ describe('project smoke checks', () => {
         expectedKeys,
         `${locale}.json keys should match ${defaultLocale}.json`
       );
-      assert.ok(translations['home.title'], `${locale}.json should include home.title`);
+      assert.ok(translations['search.title'], `${locale}.json should include search.title`);
       assert.ok(translations['nav.main'], `${locale}.json should include nav.main`);
     });
   });
@@ -159,20 +163,21 @@ describe('project smoke checks', () => {
     assert.match(robots, /sitemap-index\.xml/);
   });
 
-  it('keeps starter links and labels configurable or translated', () => {
-    const siteConfig = readText('src/config/site.ts');
+  it('keeps portal labels translated and proxy configuration public-only', () => {
     const header = readText('src/components/Header.astro');
     const home = readText('src/pages/index.astro');
     const localizedHome = readText('src/pages/[locale]/index.astro');
     const envExample = readText('.env.example');
+    const portal = readText('src/components/StaySearchPortal.astro');
+    const proxy = readText('functions/api/stay22.js');
 
-    assert.match(siteConfig, /repositoryUrl/);
-    assert.match(envExample, /PUBLIC_REPOSITORY_URL/);
+    assert.match(envExample, /PUBLIC_STAY22_PROXY_URL/);
     assert.match(header, /t\('nav\.main'\)/);
-    assert.match(home, /siteConfig\.repositoryUrl/);
-    assert.match(localizedHome, /siteConfig\.repositoryUrl/);
-    assert.doesNotMatch(home, /https:\/\/github\.com\/jalonsomerchan\/astro-template/);
-    assert.doesNotMatch(localizedHome, /https:\/\/github\.com\/jalonsomerchan\/astro-template/);
+    assert.match(home, /StaySearchPortal/);
+    assert.match(localizedHome, /StaySearchPortal/);
+    assert.match(portal, /useTranslations/);
+    assert.match(proxy, /STAY22_API_KEY/);
+    assert.doesNotMatch(envExample, /STAY22_API_KEY=/);
   });
 
   it('includes GitHub workflows for CI and Pages', () => {
