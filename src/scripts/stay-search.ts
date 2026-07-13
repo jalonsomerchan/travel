@@ -23,6 +23,7 @@ if (portal && form) {
   const subtitle = portal.querySelector<HTMLElement>('[data-result-subtitle]')!;
   const more = portal.querySelector<HTMLButtonElement>('[data-load-more]')!;
   const sort = portal.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const filterPanel = portal.querySelector<HTMLDetailsElement>('.filter-panel');
   const cache = new Map<string, { expires: number; data: SearchResponse }>();
   let response: SearchResponse = {};
   let page = 1;
@@ -72,11 +73,17 @@ if (portal && form) {
     } catch (error) { status.textContent = error instanceof Error ? error.message : text.failed; }
     more.disabled = false;
   };
-  form.addEventListener('submit', (event) => { event.preventDefault(); page = 1; search(); });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    page = 1;
+    portal.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    search();
+  });
   portal.addEventListener('change', (event) => { if ((event.target as HTMLElement).matches('input, select')) { page = 1; search(); } });
   more.addEventListener('click', () => { page += 1; search(true); });
   portal.querySelector('[data-clear-filters]')?.addEventListener('click', () => { portal.querySelectorAll<HTMLInputElement>('input[type="checkbox"], input[type="radio"]').forEach((item) => { item.checked = item.name === 'type' || item.name === 'provider' || (item.name === 'rating' && item.value === '0'); }); page = 1; search(); });
   for (const input of portal.querySelectorAll<HTMLInputElement>('[data-price-min], [data-price-max]')) input.addEventListener('input', () => { portal.querySelector('[data-min-price]')!.textContent = `€${portal.querySelector<HTMLInputElement>('[data-price-min]')!.value}`; portal.querySelector('[data-max-price]')!.textContent = `€${portal.querySelector<HTMLInputElement>('[data-price-max]')!.value}+`; });
+  if (filterPanel && !matchMedia('(min-width: 46rem)').matches) filterPanel.open = false;
   if (proxyUrl === '/api/stay22' && location.protocol === 'file:') status.textContent = text.missing;
   else search();
 }

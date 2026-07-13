@@ -19,20 +19,13 @@ const date = (value: Date) => value.toISOString().slice(0, 10);
 
 <section class="search-hero">
   <Container class="py-10 sm:py-14">
-    <div class="hero-grid">
-      <div class="hero-content">
-        <p class="eyebrow">{t('search.eyebrow')}</p>
-        <h1>{t('search.title')}</h1>
-        <p class="hero-copy">{t('search.description')}</p>
-        <div class="trust-list" aria-label={t('search.trustLabel')}>
-          <span>✓ {t('search.trustCompare')}</span>
-          <span>✓ {t('search.trustSecure')}</span>
-          <span>✓ {t('search.trustFlexible')}</span>
-        </div>
-      </div>
-      <div class="hero-scene" aria-hidden="true">
-        <div class="scene-sun"></div><div class="scene-horizon"></div><div class="scene-card scene-card-top">{t('search.sceneTop')}</div><div class="scene-card scene-card-bottom">{t('search.sceneBottom')}</div>
-      </div>
+    <p class="eyebrow">{t('search.eyebrow')}</p>
+    <h1>{t('search.title')}</h1>
+    <p class="hero-copy">{t('search.description')}</p>
+    <div class="trust-list" aria-label={t('search.trustLabel')}>
+      <span>✓ {t('search.trustCompare')}</span>
+      <span>✓ {t('search.trustSecure')}</span>
+      <span>✓ {t('search.trustFlexible')}</span>
     </div>
     <form class="search-form" data-stay-search aria-label={t('search.formLabel')}>
       <input type="hidden" name="lang" value={locale} />
