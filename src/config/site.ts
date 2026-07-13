@@ -9,7 +9,7 @@ export const localeLabels: Record<Locale, string> = {
 };
 
 export const siteConfig = {
-  name: 'StayFinder',
+  name: 'Alon Travel',
   description: 'Busca hoteles y apartamentos para tu próximo viaje.',
   url: import.meta.env.ASTRO_SITE ?? 'https://jalonsomerchan.github.io',
   base: import.meta.env.ASTRO_BASE ?? '/',
