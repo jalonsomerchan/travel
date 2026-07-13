@@ -1,6 +1,6 @@
 type Stay = {
   id: string; name: string; type?: string; url?: string;
-  suppliers?: Record<string, { link?: string; price?: { total?: number } }>;
+  suppliers?: Record<string, { link?: string; media?: { logoSquare?: string }; price?: { total?: number } }>;
   location?: { address?: string; distanceInMeters?: number };
   rating?: { value?: number; hotelStars?: number; count?: number };
   policies?: { instantBook?: boolean; freeCancellation?: boolean };
@@ -52,11 +52,14 @@ if (portal && form) {
   const card = (stay: Stay) => {
     const supplier = Object.entries(stay.suppliers || {}).find(([, item]) => item.price?.total !== undefined) || Object.entries(stay.suppliers || {})[0];
     const total = supplier?.[1].price?.total; const nights = Math.max(1, Math.round((new Date(String(new FormData(form).get('checkout'))).getTime() - new Date(String(new FormData(form).get('checkin'))).getTime()) / 86400000));
+    const supplierName = supplier ? supplier[0] === 'hotelscom' ? 'Hotels.com' : supplier[0].replace(/^./, (letter) => letter.toUpperCase()) : '';
+    const supplierLogo = supplier?.[1].media?.logoSquare;
     const article = document.createElement('article'); article.className = 'stay-card';
     const image = stay.media?.thumbnail ? `<img src="${escape(stay.media.thumbnail)}" alt="" loading="lazy">` : `<div class="stay-image-placeholder" aria-hidden="true">⌂</div>`;
     const stars = stay.rating?.hotelStars ? `<span class="stars">${'★'.repeat(stay.rating.hotelStars)}</span>` : '';
     const badges = [stay.policies?.freeCancellation ? `<span>${text.cancellation}</span>` : '', stay.policies?.instantBook ? `<span>${text.instant}</span>` : ''].join('');
-    article.innerHTML = `${image}<div class="stay-info"><div><h3>${escape(stay.name)}</h3>${stars}<p class="stay-address">${escape(stay.location?.address || '')}</p><div class="badges">${badges}</div></div><div class="stay-price">${stay.rating?.value ? `<p><b>${stay.rating.value.toFixed(1)}</b> ${stay.rating.count || 0} ${text.reviews}</p>` : ''}${total ? `<strong>${text.from} €${Math.round(total / nights)} <small>${text.night}</small></strong><span>€${Math.round(total)} ${text.total}</span>` : ''}<a href="${escape(supplier?.[1].link || stay.url || '#')}" target="_blank" rel="sponsored noopener">${text.book}</a></div></div>`;
+    const provider = supplierName ? `<div class="provider">${supplierLogo ? `<img src="${escape(supplierLogo)}" alt="${escape(supplierName)}" loading="lazy">` : ''}<span>${escape(supplierName)}</span></div>` : '';
+    article.innerHTML = `${image}<div class="stay-info"><div><h3>${escape(stay.name)}</h3>${stars}<p class="stay-address">${escape(stay.location?.address || '')}</p><div class="badges">${badges}</div></div><div class="stay-price">${stay.rating?.value ? `<p><b>${stay.rating.value.toFixed(1)}</b> ${stay.rating.count || 0} ${text.reviews}</p>` : ''}${total ? `<strong>${text.from} €${Math.round(total / nights)} <small>${text.night}</small></strong><span>€${Math.round(total)} ${text.total}</span>` : ''}${provider}<a href="${escape(supplier?.[1].link || stay.url || '#')}" target="_blank" rel="sponsored noopener">${text.book}</a></div></div>`;
     return article;
   };
   const escape = (value: string) => value.replace(/[&<>'"]/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[character] || character));
