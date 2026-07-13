@@ -94,6 +94,12 @@ describe('project smoke checks', () => {
     });
   });
 
+  it('forwards container attributes needed by interactive components', () => {
+    const container = readText('src/components/Container.astro');
+
+    assert.match(container, /\.\.\.attrs/);
+  });
+
   it('keeps Astro i18n enabled and aligned with site config', () => {
     const astroConfig = readText('astro.config.mjs');
     const readme = readText('README.md');
