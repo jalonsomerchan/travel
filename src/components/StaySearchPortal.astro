@@ -19,9 +19,21 @@ const date = (value: Date) => value.toISOString().slice(0, 10);
 
 <section class="search-hero">
   <Container class="py-10 sm:py-14">
-    <p class="eyebrow">{t('search.eyebrow')}</p>
-    <h1>{t('search.title')}</h1>
-    <p class="hero-copy">{t('search.description')}</p>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow">{t('search.eyebrow')}</p>
+        <h1>{t('search.title')}</h1>
+        <p class="hero-copy">{t('search.description')}</p>
+        <div class="trust-list" aria-label={t('search.trustLabel')}>
+          <span>✓ {t('search.trustCompare')}</span>
+          <span>✓ {t('search.trustSecure')}</span>
+          <span>✓ {t('search.trustFlexible')}</span>
+        </div>
+      </div>
+      <div class="hero-scene" aria-hidden="true">
+        <div class="scene-sun"></div><div class="scene-horizon"></div><div class="scene-card scene-card-top">{t('search.sceneTop')}</div><div class="scene-card scene-card-bottom">{t('search.sceneBottom')}</div>
+      </div>
+    </div>
     <form class="search-form" data-stay-search aria-label={t('search.formLabel')}>
       <input type="hidden" name="lang" value={locale} />
       <label class="search-field destination-field">
@@ -45,14 +57,16 @@ const date = (value: Date) => value.toISOString().slice(0, 10);
           <option value="4">{t('search.guestsFour')}</option>
         </select>
       </label>
-      <button class="search-button" type="submit">{t('search.submit')}</button>
+      <button class="search-button" type="submit"><span aria-hidden="true">⌕</span>{t('search.submit')}</button>
     </form>
   </Container>
 </section>
 
 <Container class="portal-shell py-7 sm:py-10" data-stay-portal data-proxy-url={proxyUrl}>
   <aside class="filters" aria-label={t('filters.title')}>
-    <div class="filter-heading"><h2>{t('filters.title')}</h2><button type="button" class="clear-filters" data-clear-filters>{t('filters.clear')}</button></div>
+    <details class="filter-panel" open>
+      <summary>{t('filters.show')}</summary>
+      <div class="filter-heading"><h2>{t('filters.title')}</h2><button type="button" class="clear-filters" data-clear-filters>{t('filters.clear')}</button></div>
     <fieldset><legend>{t('filters.stayType')}</legend>
       <label><input type="checkbox" name="type" value="hotel" checked /> {t('filters.hotels')}</label>
       <label><input type="checkbox" name="type" value="rental" checked /> {t('filters.apartments')}</label>
@@ -85,6 +99,7 @@ const date = (value: Date) => value.toISOString().slice(0, 10);
       <label><input type="checkbox" name="freeCancellation" /> {t('filters.freeCancellation')}</label>
       <label><input type="checkbox" name="instantBook" /> {t('filters.instantBook')}</label>
     </fieldset>
+    </details>
   </aside>
 
   <section class="results-area" aria-live="polite">
