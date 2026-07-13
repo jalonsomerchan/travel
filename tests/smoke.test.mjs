@@ -58,6 +58,8 @@ describe('project smoke checks', () => {
       'src/utils/paths.ts',
       'src/styles/global.css',
       'functions/api/stay22.js',
+      'workers/app.js',
+      'wrangler.jsonc',
       'docs/stay22-integration.md',
     ].forEach((path) => {
       assert.equal(existsSync(join(root, path)), true, `${path} should exist`);
@@ -170,6 +172,7 @@ describe('project smoke checks', () => {
     const envExample = readText('.env.example');
     const portal = readText('src/components/StaySearchPortal.astro');
     const proxy = readText('functions/api/stay22.js');
+    const wrangler = readText('wrangler.jsonc');
 
     assert.match(envExample, /PUBLIC_STAY22_PROXY_URL/);
     assert.match(header, /t\('nav\.main'\)/);
@@ -177,6 +180,7 @@ describe('project smoke checks', () => {
     assert.match(localizedHome, /StaySearchPortal/);
     assert.match(portal, /useTranslations/);
     assert.match(proxy, /STAY22_API_KEY/);
+    assert.match(wrangler, /"\.\/dist"/);
     assert.doesNotMatch(envExample, /STAY22_API_KEY=/);
   });
 
